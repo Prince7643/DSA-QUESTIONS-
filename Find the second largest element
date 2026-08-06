@@ -1,0 +1,17 @@
+static int secondLargest(int[] arr) {
+ int largest = Integer.MIN_VALUE;
+ int second = Integer.MIN_VALUE;
+ for (int element: arr) {
+  if (element > largest) {
+  second = largest;
+  largest = element;
+  } else if (element> second && element != largest) {
+   second = element;
+  }
+ }
+ return second;
+}
+public static void main(String[] args) {
+ int[] arr = {12, 35, 1, 10, 34, 1};
+ System.out.println(secondLargest(arr));
+}
